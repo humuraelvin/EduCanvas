@@ -2,7 +2,7 @@
 
 ## Live demo
 
-**https://educanvas.vercel.app**
+**https://educanvas-jade.vercel.app**
 
 The live demo is a Next.js re-implementation of this project in the [`web/`](web) folder. The original Java system needs Tomcat and MySQL, which cannot run on Vercel, so the web app re-creates the same product (instructors publish assignments with deadlines, students upload work, instructors grade and leave feedback) with a typed client-side data layer stored in your browser. Sign in as a student or an instructor with any email and password, or use the "Continue as…" buttons. Data is seeded with Rwanda Coding Academy courses and can be reset from the sidebar.
 
