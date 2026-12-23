@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+
+  --color-paper: #f6f3ec;
+  --color-paper-2: #efeae0;
+  --color-ink: #1b1f1d;
+  --color-ink-2: #4a524d;
+  --color-ink-3: #7b847e;
+  --color-line: #ddd6c8;
+
+  --color-pine-50: #eef6f1;
+  --color-pine-100: #d8ebe0;
+  --color-pine-200: #b4d6c4;
+  --color-pine-300: #83b89d;
+  --color-pine-500: #2a8a62;
+  --color-pine-600: #1f6b4c;
+  --color-pine-700: #17553c;
+  --color-pine-800: #113f2d;
+  --color-pine-900: #0b2a1e;
+
+  --color-marigold-100: #fbecd1;
+  --color-marigold-200: #f6d79b;
+  --color-marigold-400: #e9ad3b;
+  --color-marigold-500: #d9941f;
+  --color-marigold-700: #9a6612;
+  --color-marigold-800: #7a5010;
+
+  --color-clay-100: #f8e3da;
+  --color-clay-200: #efc4b3;
+  --color-clay-500: #c2603f;
+  --color-clay-700: #8f4229;
+  --color-clay-800: #6f321f;
+
+  --color-sky-100: #dcecf7;
+  --color-sky-200: #b7d6ec;
+  --color-sky-500: #2f7fb3;
+  --color-sky-800: #1d4f70;
+
+  --color-plum-100: #ece0f3;
+  --color-plum-200: #d5bde4;
+  --color-plum-500: #7d4e9c;
+  --color-plum-800: #4e2f63;
+
+  --color-moss-100: #e6edd8;
+  --color-moss-200: #cbdaab;
+  --color-moss-500: #6b8f3a;
+  --color-moss-800: #3f5622;
+
+  --shadow-card: 0 1px 2px rgba(27, 31, 29, 0.06), 0 8px 24px -12px rgba(27, 31, 29, 0.18);
+  --shadow-pop: 0 20px 50px -20px rgba(11, 42, 30, 0.45);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-marigold-500);
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  .grain {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(233, 173, 59, 0.14), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(42, 138, 98, 0.18), transparent 45%);
+  }
+  .ruled {
+    background-image: linear-gradient(to bottom, transparent 31px, rgba(27, 31, 29, 0.06) 32px);
+    background-size: 100% 32px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    transition: background-color 150ms, color 150ms, box-shadow 150ms, transform 150ms;
+    white-space: nowrap;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-pine-700);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-pine-800);
+  }
+  .btn-accent {
+    background: var(--color-marigold-400);
+    color: var(--color-ink);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: var(--color-marigold-500);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-paper-2);
+  }
+  .btn-danger {
+    background: transparent;
+    color: var(--color-clay-700);
+    border: 1px solid var(--color-clay-200);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--color-clay-100);
+  }
+  .input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+  }
+  .input::placeholder {
+    color: var(--color-ink-3);
+  }
+  .input:focus {
+    border-color: var(--color-pine-500);
+    box-shadow: 0 0 0 3px rgba(42, 138, 98, 0.18);
+    outline: none;
+  }
+  .label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-2);
+    margin-bottom: 0.375rem;
+  }
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color-pine-600);
+  }
+}
+
+/* Unlayered overrides so they win over the layered .input defaults. */
+.input.with-icon {
+  padding-left: 2.25rem;
+}
+.input.input-sm {
+  width: auto;
+  padding: 0.375rem 2rem 0.375rem 0.75rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #ebe6db 0%, #f5f1e8 40%, #ebe6db 80%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}

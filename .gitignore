@@ -36,3 +36,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# Vercel
+web/.vercel/
+web/.next/
+web/node_modules/
